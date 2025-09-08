@@ -1,4 +1,4 @@
-/* abre e fecha o menu ao cliclar = hamburger e x*/
+
 
 const nav = document.querySelector('#header nav')
 const toggle = document.querySelectorAll('nav .toggle')
@@ -9,7 +9,7 @@ for (const element of toggle) {
   })
 }
 
-/* Fecha o menu ao clicar nos items*/
+
 
 const links = document.querySelectorAll('nav ul li a')
 
@@ -19,21 +19,20 @@ for (const link of links) {
   })
 }
 
-/* mudar o header da pagina quando der scrol*/
 const header = document.querySelector('#header')
 const navHeight = header.offsetHeight
 
 function changeHeaderWhenScroll() {
   if (window.scrollY >= navHeight) {
-    /*scroll é maior que a altura do header */
+   
     header.classList.add('scroll')
   } else {
-    /*menor que a altura do header*/
+
     header.classList.remove('scroll')
   }
 }
 
-/* Testimonialscarousel slider  swiper */
+
 const swiper = new Swiper('.swiper', {
   slidePerView: 1,
   pagination: {
@@ -51,7 +50,7 @@ const swiper = new Swiper('.swiper', {
   }
 })
 
-/* ScrollReaveal: Mostrar elementos quando der scroll na página  */
+
 
 const scrollReveal = ScrollReveal({
   origin: 'top',
@@ -62,16 +61,15 @@ const scrollReveal = ScrollReveal({
 
 scrollReveal.reveal(
   `#home .image, #home .text,
+   #services header, #services .card,
+  #testimonials header, #testimonials .testimonials
  #about .image, #about .text,
- #services header, #services .card,
- #testimonials header, #testimonials .testimonials
  #contact .text, #contact .links
  footer .brand, footer .social
  `,
   { interval: 100 }
 )
 
-/* Botão voltar para o topo */
 
 const backToTopButton = document.querySelector('.back-to-top')
 
@@ -83,7 +81,7 @@ function backToTop() {
   }
 }
 
-/* Menu ativo conforme a seção visível na página*/
+
 const sections = document.querySelectorAll('main section[id]')
 function activateMenuAtCurrentSection() {
   const checkpoint = window.pageYOffset + (window.innerHeight / 8) * 4
@@ -107,7 +105,7 @@ function activateMenuAtCurrentSection() {
     }
   }
 }
-/* When Scroll */
+
 window.addEventListener('scroll', function () {
   changeHeaderWhenScroll()
   backToTop()
